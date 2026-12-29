@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100711">
+<title>For Ohi — A New Year Story</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+:root{--pink:#ff9fca;--rose:#e85b91;--gold:#f6d69a;--cream:#fff0e8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:#100711;color:var(--cream);font-family:'Hind Siliguri',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 20%,#702b4b66,transparent 55%),radial-gradient(ellipse at 10% 90%,#4c183b55,transparent 45%),linear-gradient(145deg,#100711,#1c0b19 55%,#09060e);z-index:-3}
+#stars,.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#stars{z-index:-1}
+.star{position:absolute;width:2px;height:2px;background:#ffe8ef;border-radius:50%;opacity:.6;animation:twinkle 3s infinite ease-in-out alternate}
+@keyframes twinkle{to{opacity:.12;transform:scale(.5)}}
+.scene{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:28px 16px;position:relative}
+.panel{width:min(100%,470px);text-align:center;padding:34px 25px 30px;border:1px solid #ffb9d43b;border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff05);box-shadow:0 25px 90px #0008,inset 0 1px #ffffff18;backdrop-filter:blur(13px);position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,#ffffff0a 45%,transparent 70%);transform:translateX(-100%);animation:shine 7s infinite}
+@keyframes shine{55%,100%{transform:translateX(100%)}}
+.eyebrow{font:italic 14px 'Playfair Display',serif;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+h1{font:600 clamp(34px,9vw,49px) 'Playfair Display',serif;color:#ffd0e2;line-height:1.12;margin:13px 0 8px;text-shadow:0 0 28px #ff78ad55}
+h2{font:500 25px 'Playfair Display',serif;color:var(--pink);margin:8px 0}
+.sub{color:#e9cbd9;line-height:1.9;font-size:16px}
+.small{font-size:13px;color:#c6aab9}
+.btn{border:1px solid #ffd2e277;color:#fff4f8;background:linear-gradient(135deg,#d94d83,#8f315e);border-radius:999px;padding:13px 23px;font:600 15px 'Hind Siliguri',sans-serif;letter-spacing:.3px;box-shadow:0 8px 25px #d94d8344;cursor:pointer;transition:.25s}
+.btn:active{transform:scale(.97)}
+.btn:hover{filter:brightness(1.12);box-shadow:0 10px 32px #e85b9166}
+.gift-wrap{height:190px;display:grid;place-items:center;margin:10px auto 0;perspective:700px}
+.gift{position:relative;width:128px;height:108px;cursor:pointer;filter:drop-shadow(0 16px 24px #0008);animation:float 3s ease-in-out infinite;transform-style:preserve-3d}
+.gift-box{position:absolute;bottom:0;left:5px;width:118px;height:78px;border-radius:8px 8px 13px 13px;background:linear-gradient(110deg,#a92e62,#f16b9e 48%,#9e285c);border:1px solid #ffc4d7aa}
+.gift-box:before{content:"";position:absolute;left:48px;top:0;width:20px;height:100%;background:linear-gradient(90deg,#f8d99c,#fff0c5,#d6a85d)}
+.gift-lid{position:absolute;top:27px;left:0;width:128px;height:24px;border-radius:6px;background:linear-gradient(110deg,#d84b83,#ff9cbe,#b93870);border:1px solid #ffd2df;transform-origin:10% 90%;transition:transform 1s cubic-bezier(.2,.8,.2,1);z-index:2}
+.bow{position:absolute;top:0;left:45px;width:40px;height:30px;z-index:3}
+.bow:before,.bow:after{content:"";position:absolute;width:24px;height:18px;border:6px solid #f8d99c;border-radius:80% 80% 20% 80%;transform:rotate(25deg)}
+.bow:after{left:16px;transform:scaleX(-1) rotate(25deg)}
+.gift.open .gift-lid{transform:translate(-24px,-68px) rotate(-27deg)}
+.gift.open{animation:none}
+@keyframes float{50%{transform:translateY(-10px) rotateY(5deg)}}
+.seal{font-size:26px;color:var(--gold);margin-top:4px}
+.hidden{display:none!important}
+#letterPanel{width:min(100%,510px)}
+.letter{font-size:16px;line-height:2.05;color:#f8dce8;text-align:center;margin:20px 0}
+.letter strong{color:#ffd0e2;font-weight:600}
+.rule{height:1px;background:linear-gradient(90deg,transparent,#f5b8ce88,transparent);margin:22px 0}
+.signature{font:italic 22px 'Playfair Display',serif;color:var(--gold)}
+.big-heart{font-size:38px;filter:drop-shadow(0 0 15px #ff5b9d)}
+.choice{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+#reply{min-height:55px;color:#ffd4e4;line-height:1.8;margin-top:12px}
+.music{position:fixed;right:14px;top:14px;z-index:5;background:#2b1325cc;border:1px solid #ffc5dc66;color:#ffe7ef;border-radius:30px;padding:9px 13px;font:13px 'Hind Siliguri',sans-serif;backdrop-filter:blur(8px)}
+.petal{position:absolute;top:-30px;animation:fall linear forwards;opacity:.8}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(650deg);opacity:0}}
+.glow{position:absolute;width:220px;height:220px;border-radius:50%;background:#ed5e9b18;filter:blur(55px);left:50%;top:40%;transform:translate(-50%,-50%);pointer-events:none}
+footer{margin-top:20px}
+@media(max-width:380px){.panel{padding:27px 18px}.gift-wrap{height:165px}.letter{font-size:15px}}
+</style>
+</head>
+<body>
+<div id="stars"></div><div class="petals" id="petals"></div>
+<button class="music" id="musicBtn" onclick="toggleMusic()">♫ Music: Off</button>
+
+<main class="scene">
+<section class="panel" id="intro">
+<div class="glow"></div>
+<div class="eyebrow">A little surprise, made with love</div>
+<h1>For Ohi</h1>
+<p class="sub">নতুন বছরের শুরুতে<br>তোমার জন্য ছোট্ট একটা গল্প…</p>
+<div class="gift-wrap">
+ <div class="gift" id="gift" onclick="openGift()" role="button" aria-label="Open gift">
+  <div class="gift-lid"></div><div class="bow"></div><div class="gift-box"></div>
+ </div>
+</div>
+<div class="seal">✦ ❦ ✦</div>
+<h2>তোমার জন্য একটুখানি ভালোবাসা</h2>
+<p class="small">গিফট বক্সে আলতো করে ট্যাপ করো</p>
+<button class="btn" onclick="openGift()">Open your surprise ✨</button>
+</section>
+
+<section class="panel hidden" id="letterPanel">
+<div class="eyebrow">A new chapter begins</div>
+<div class="big-heart">♥</div>
+<h1>Happy New Year</h1>
+<h2>Dear Ohi</h2>
+<p class="small">তোমার জন্য, মন থেকে…</p>
+<div class="rule"></div>
+<div class="letter">
+নতুন বছর মানে নতুন কিছু স্বপ্ন, নতুন কিছু আশা।<br>
+আমার নতুন বছরের ছোট্ট একটা চাওয়া—<br>
+তুমি যেন এভাবেই আমার জীবনের সুন্দর মুহূর্তগুলোর অংশ হয়ে থাকো। ❤️
+<br><br>
+কিছু মানুষ থাকে, যাদের সঙ্গে কথা বললেই দিনটা একটু ভালো হয়ে যায়।<br>
+তুমি আমার কাছে ঠিক তেমনই একজন।
+<br><br>
+হয়তো সব অনুভূতি মুখে বলা যায় না,<br>
+তবু তোমার জন্য আমার ভালো লাগাটা সত্যি—<br>
+আর সময়ের সঙ্গে সেটা আরও সুন্দর হয়ে উঠুক, এটাই চাই।
+<br><br>
+নতুন বছরে তোমার প্রতিটি স্বপ্ন পূরণ হোক,<br>
+মন ভালো থাকুক, হাসিটা অটুট থাকুক।<br>
+আর আমাদের এই সুন্দর সম্পর্কটা নিজের গতিতে আরও গভীর হোক। 🌹
+<div class="rule"></div>
+<strong>একটা বছর নয়—অনেকগুলো নতুন বছরের গল্পে<br>তোমার পাশে থাকতে চাই।</strong>
+</div>
+<div class="big-heart">♡</div>
+<h2>তুমি কি আমার নতুন বছরের<br>সবচেয়ে সুন্দর গল্প হবে?</h2>
+<div class="choice">
+<button class="btn" onclick="answer('yes')">হ্যাঁ ❤️</button>
+<button class="btn" onclick="answer('time')">সময় নিয়ে বলব 🌷</button>
+</div>
+<div id="reply"></div>
+<div class="rule"></div>
+<div class="signature">With love, Muntasir</div>
+<footer class="small">Made especially for Ohi · 2027</footer>
+</section>
+</main>
+
+<script>
+const starField=document.getElementById('stars');
+for(let i=0;i<75;i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*4+'s';starField.appendChild(s)}
+function openGift(){
+ const gift=document.getElementById('gift');
+ gift.classList.add('open');
+ setTimeout(()=>{
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('letterPanel').classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+  for(let i=0;i<28;i++)setTimeout(makePetal,i*90);
+ },850);
+}
+function answer(type){
+ document.getElementById('reply').innerHTML=type==='yes'
+ ?'এই হাসিটা যেন নতুন বছরজুড়েই থাকে। ধন্যবাদ, Ohi! ❤️'
+ :'একদম, কোনো তাড়া নেই। তোমার অনুভূতি আর সময়—দুটোই আমার কাছে গুরুত্বপূর্ণ। 🌷';
+}
+function makePetal(){
+ const p=document.createElement('span');p.className='petal';
+ p.textContent=['🌹','♡','✦','🌸'][Math.floor(Math.random()*4)];
+ p.style.left=Math.random()*100+'vw';p.style.setProperty('--drift',(Math.random()*180-90)+'px');
+ p.style.animationDuration=(5+Math.random()*5)+'s';p.style.fontSize=(13+Math.random()*15)+'px';
+ document.getElementById('petals').appendChild(p);setTimeout(()=>p.remove(),10500);
+}
+setInterval(()=>{if(Math.random()>.35)makePetal()},1100);
+
+// Original gentle chime melody generated in-browser; starts after a user gesture
+let audioCtx=null, musicTimer=null, musicOn=false, noteIndex=0;
+const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];
+function playNote(freq,when,duration){
+ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+ osc.type='sine';osc.frequency.value=freq;
+ gain.gain.setValueAtTime(0,when);gain.gain.linearRampToValueAtTime(.075,when+.06);
+ gain.gain.exponentialRampToValueAtTime(.001,when+duration);
+ osc.connect(gain);gain.connect(audioCtx.destination);
+ osc.start(when);osc.stop(when+duration+.03);
+}
+function startMusic(){
+ if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ audioCtx.resume();musicOn=true;
+ musicTimer=setInterval(()=>{
+  if(!musicOn)return;
+  const t=audioCtx.currentTime;
+  playNote(notes[noteIndex%notes.length],t,.8);
+  if(noteIndex%2===0)playNote(notes[(noteIndex+2)%notes.length]/2,t,.95);
+  noteIndex++;
+ },620);
+ document.getElementById('musicBtn').textContent='♫ Music: On';
+}
+function stopMusic(){musicOn=false;if(musicTimer)clearInterval(musicTimer);document.getElementById('musicBtn').textContent='♫ Music: Off'}
+function toggleMusic(){if(musicOn)stopMusic();else startMusic()}
+</script>
+</body>
+</html>
